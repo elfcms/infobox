@@ -19,16 +19,15 @@ class Infobox extends Component
     {
         if (is_numeric($infobox)) {
             $infobox = intval($infobox);
-            $infobox = ModelsInfobox::with('items')->find($infobox);
+            $infobox = ModelsInfobox::with('items')->active()->find($infobox);
         }
         elseif (gettype($infobox) == 'string') {
-            $infobox = ModelsInfobox::where('slug',$infobox)->with('categories')->with('items')->first();
+            $infobox = ModelsInfobox::where('slug',$infobox)->active()->with('categories')->with('items')->first();
         }
         $this->infobox = $infobox;
         $this->theme = $theme;
         $this->params = $params;
     }
-
     /**
      * Get the view / contents that represent the component.
      *

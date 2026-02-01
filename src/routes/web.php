@@ -29,7 +29,6 @@ Route::group(['middleware'=>['web', 'locales', 'cookie']],function() use ($admin
             });
         });
 
-
         Route::get($adminPath . '/ajax/json/infobox/datatypes',function(Request $request){
             $result = [];
             if ($request->ajax()) {
@@ -39,9 +38,9 @@ Route::group(['middleware'=>['web', 'locales', 'cookie']],function() use ($admin
             return $result;
         });
 
-        Route::name('ajax.')->group(function() {
+        Route::name('ajax.')->group(function() use ($adminPath) {
 
-            Route::name('infobox.')->group(function() {
+            Route::prefix($adminPath)->name('infobox.')->group(function() {
                 Route::post('/elfcms/api/infobox/{type}/lineorder', [Elfcms\Infobox\Http\Controllers\Ajax\InfoboxController::class, 'lineOrder']);
 
                 Route::name('property.')->group(function() {

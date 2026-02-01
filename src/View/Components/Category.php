@@ -22,7 +22,7 @@ class Category extends Component
             $category = ModelsInfobox::with('items')->find($category);
         }
         elseif (gettype($category) == 'string') {
-            $infobox = ModelsInfobox::where('slug',$category)->with('categories')->with('items')->first();
+            $category = ModelsInfobox::where('slug',$category)->with('categories')->with('items')->first();
         }
         $this->category = $category;
         $this->theme = $theme;

@@ -55,5 +55,7 @@
             </div>
         </form>
     </div>
-
+    <script>
+        runEditor('#description')
+    </script>
 @endsection

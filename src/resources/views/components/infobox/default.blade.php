@@ -1,4 +1,4 @@
-@if (!empty($infobox->items))
+@if (!empty($infobox) && !empty($infobox->items))
     @foreach ($infobox->items as $item)
         @if ($item)
         <div>

@@ -2,7 +2,6 @@
 
 namespace Elfcms\Infobox\View\Components;
 
-use Elfcms\Infobox\Models\Infobox as ModelsInfobox;
 use Elfcms\Infobox\Services\InfoboxService;
 use Illuminate\Support\Facades\View;
 use Illuminate\View\Component;
@@ -18,13 +17,6 @@ class Categories extends Component
      */
     public function __construct($infobox, $theme='default', $params = [])
     {
-        /* if (is_numeric($infobox)) {
-            $infobox = intval($infobox);
-            $infobox = ModelsInfobox::with('items')->find($infobox);
-        }
-        elseif (gettype($infobox) == 'string') {
-            $infobox = ModelsInfobox::where('slug',$infobox)->with('categories')->with('items')->first();
-        } */
         $service = app(InfoboxService::class);
         $infobox = $service->getGroupedModels($infobox);
         $this->infobox = $infobox;

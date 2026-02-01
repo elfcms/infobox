@@ -14,7 +14,7 @@ class InfoboxService
     public function getGrouped($input)
     {
         // basic query + eager loading
-        $query = Infobox::with([
+        $query = Infobox::active()->with([
             'categoryProperties',
             'itemProperties',
             'categories' => function ($q) {
@@ -80,7 +80,7 @@ class InfoboxService
     public function getGroupedModels($input)
     {
         // basic query + eager loading
-        $query = Infobox::with([
+        $query = Infobox::active()->with([
             'categoryProperties',
             'itemProperties',
             'categories' => function ($q) {
