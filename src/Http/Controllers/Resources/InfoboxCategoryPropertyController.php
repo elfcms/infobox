@@ -19,13 +19,13 @@ class InfoboxCategoryPropertyController extends Controller
     public function index(Infobox $infobox)
     {
         $dataTypes = DataType::all();
-        $properties = InfoboxCategoryProperty::all();
+        //$properties = InfoboxCategoryProperty::all();
         return view('elfcms::admin.infobox.properties.index',[
             'page' => [
                 'title' => __('infobox::default.category_properties'),
                 'current' => url()->current(),
             ],
-            'properties' => $properties,
+            'properties' => $infobox->categoryProperties ?? null,
             'data_types' => $dataTypes,
             'infobox' => $infobox,
             'type' => 'category',

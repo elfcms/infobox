@@ -4,6 +4,7 @@ namespace Elfcms\Infobox\Http\Controllers;
 
 use App\Http\Controllers\Controller;
 use Elfcms\Elfcms\Models\DataType;
+use Elfcms\Infobox\Models\Infobox;
 use Elfcms\Infobox\Models\InfoboxCategoryProperty;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -19,10 +20,11 @@ class InfoboxCategoryPropertyController extends Controller
      * @param  \Illuminate\Http\Request  $request
      * @return \Illuminate\Http\Response
      */
-    public function list(Request  $request, $byId = false)
+    public function list(Request  $request, Infobox $infobox, $byId = false)
     {
         $dataTypes = DataType::all();
-        $properties = InfoboxCategoryProperty::all();
+        //$properties = InfoboxCategoryProperty::all();
+        $properties = $infobox->categoryProperties;
         if ($request->ajax()) {
             $propertyData = $properties->toArray();
             if ($byId) {

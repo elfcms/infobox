@@ -26,7 +26,7 @@ class InfoboxItemPropertyController extends Controller
                 'title' => __('infobox::default.item_properties'),
                 'current' => url()->current(),
             ],
-            'properties' => $properties,
+            'properties' => $infobox->itemProperties,
             'data_types' => $dataTypes,
             'infobox' => $infobox,
             'type' => 'item',
