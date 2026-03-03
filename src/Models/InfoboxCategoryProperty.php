@@ -19,6 +19,8 @@ class InfoboxCategoryProperty extends Model
         'description',
         'multiple',
         'options',
+        'created_by',
+        'updated_by',
     ];
 
     public $value, $colorData;

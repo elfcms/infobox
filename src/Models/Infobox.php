@@ -15,7 +15,9 @@ class Infobox extends Model
         'description',
         'meta_keywords',
         'meta_description',
-        'active'
+        'active',
+        'created_by',
+        'updated_by',
     ];
 
     /**

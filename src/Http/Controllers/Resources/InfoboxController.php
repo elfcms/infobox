@@ -5,6 +5,7 @@ namespace Elfcms\Infobox\Http\Controllers\Resources;
 use App\Http\Controllers\Controller;
 use Elfcms\Infobox\Models\Infobox;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Str;
 
 class InfoboxController extends Controller
@@ -81,6 +82,7 @@ class InfoboxController extends Controller
         $validated['meta_keywords'] = $request->meta_keywords;
         $validated['meta_description'] = $request->meta_description;
         $validated['active'] = empty($request->active) ? 0 : 1;
+        $validated['created_by'] = Auth::id() ?? null;
 
         $infobox = Infobox::create($validated);
 
@@ -160,6 +162,7 @@ class InfoboxController extends Controller
             $infobox->meta_keywords = $request->meta_keywords;
             $infobox->meta_description = $request->meta_description;
             $infobox->active = empty($request->active) ? 0 : 1;
+            $infobox->updated_by = Auth::id() ?? null;
 
             $infobox->save();
 

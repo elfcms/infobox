@@ -12,6 +12,7 @@ use Elfcms\Infobox\Models\InfoboxItemOption;
 use Elfcms\Infobox\Models\InfoboxItemProperty;
 use Elfcms\Infobox\Models\InfoboxItemPropertyValue;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Str;
 
 class InfoboxItemController extends Controller
@@ -141,6 +142,7 @@ class InfoboxItemController extends Controller
         $validated['end_time'] = $end_time;
         $validated['meta_keywords'] = $request->meta_keywords;
         $validated['meta_description'] = $request->meta_description;
+        $validated['created_by'] = Auth::id() ?? null;
 
         $item = InfoboxItem::create($validated);
 
@@ -356,6 +358,7 @@ class InfoboxItemController extends Controller
         $item->end_time = $end_time;
         $item->meta_keywords = $request->meta_keywords;
         $item->meta_description = $request->meta_description;
+        $item->updated_by = Auth::id() ?? null;
 
         $item->save();
 

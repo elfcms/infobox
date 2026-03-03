@@ -23,6 +23,8 @@ class InfoboxItem extends Model
         'active',
         'public_time',
         'end_time',
+        'created_by',
+        'updated_by',
     ];
 
 

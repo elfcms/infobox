@@ -8,6 +8,7 @@ use Elfcms\Elfcms\Models\Setting;
 use Elfcms\Infobox\Models\Infobox;
 use Elfcms\Infobox\Models\InfoboxItemProperty;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Validator;
 
@@ -166,6 +167,7 @@ class InfoboxItemPropertyController extends Controller
                     $propertyItem->description = $property['description'];
                     $propertyItem->multiple = empty($parameter['multiple']) ? 0 : 1;
                     $propertyItem->options = json_encode($options);
+                    $propertyItem->updated_by = Auth::id() ?? null;
                     $saved = $propertyItem->save();
                     if (!$saved) {
                         $result['message'] =  __('infobox::default.error_of_saving_id',['id'=>$id]);
@@ -195,6 +197,7 @@ class InfoboxItemPropertyController extends Controller
                     }
                     $newproperty['options'] = json_encode($options);
                 }
+                $newproperty['created_by'] = Auth::id() ?? 0;
                 $created = InfoboxItemProperty::create($newproperty);
                 if (!$created) {
                     $result['message'] = __('infobox::default.error_of_creating_element_with_name',['name'=>$newproperty['name']]);
