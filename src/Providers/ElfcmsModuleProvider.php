@@ -7,6 +7,7 @@ use Elfcms\Elfcms\Http\Middleware\AccountUser;
 use Elfcms\Elfcms\Http\Middleware\AdminUser;
 use Elfcms\Elfcms\Http\Middleware\CookieCheck;
 use Elfcms\Infobox\Console\Commands\ElfcmsInfobox;
+use Illuminate\Database\Eloquent\Relations\Relation;
 use Illuminate\Routing\Router;
 use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\Blade;
@@ -89,5 +90,13 @@ class ElfcmsModuleProvider extends ServiceProvider
         Blade::component('infobox-infobox', \Elfcms\Infobox\View\Components\Infobox::class);
         Blade::component('infobox-categories', \Elfcms\Infobox\View\Components\Categories::class);
         Blade::component('infobox-category', \Elfcms\Infobox\View\Components\Category::class);
+
+        Relation::morphMap([
+            'infobox' => 'Elfcms\Infobox\Models\Infobox',
+            'infobox_category' => 'Elfcms\Infobox\Models\InfoboxCategory',
+            'infobox_item' => 'Elfcms\Infobox\Models\InfoboxItem',
+            'infobox_category_property' => 'Elfcms\Infobox\Models\InfoboxCategoryProperty',
+            'infobox_item_property' => 'Elfcms\Infobox\Models\InfoboxItemProperty',
+        ]);
     }
 }
